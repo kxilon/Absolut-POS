@@ -1,41 +1,5 @@
 # Справочник организаций — REST API
 
-FastAPI + SQLAlchemy + Alembic + SQLite
-
----
-
-## Структура проекта
-
-```
-org_api/
-├── app/
-│   ├── core/
-│   │   ├── config.py      ← настройки приложения (читает .env)
-│   │   ├── database.py    ← подключение к БД, сессии
-│   │   └── security.py    ← проверка API ключа
-│   ├── models/
-│   │   └── models.py      ← модели SQLAlchemy (таблицы БД)
-│   ├── schemas/
-│   │   └── schemas.py     ← схемы Pydantic (валидация данных)
-│   ├── routers/
-│   │   ├── organizations.py ← эндпоинты /organizations
-│   │   ├── buildings.py     ← эндпоинты /buildings
-│   │   └── activities.py    ← эндпоинты /activities
-│   └── main.py            ← точка входа, создание FastAPI app
-├── alembic/
-│   ├── versions/
-│   │   └── 001_initial_schema.py  ← первая миграция
-│   └── env.py             ← конфигурация Alembic
-├── alembic.ini            ← настройки Alembic
-├── seed.py                ← заполнение БД тестовыми данными
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-└── .env
-```
-
----
-
 ## Быстрый старт (локально)
 
 ```bash
@@ -147,27 +111,6 @@ POST /organizations/
   "phone_numbers": ["1-111-111", "2-222-222"],
   "activity_ids": [1, 3]
 }
-```
-
----
-
-## Что такое Alembic и зачем он нужен?
-
-**Alembic** — это система версионирования схемы базы данных.
-
-**Проблема без Alembic:** ты изменил модель Python (добавил столбец),
-но БД об этом не знает. Нужно руками писать SQL `ALTER TABLE`.
-
-**Решение с Alembic:**
-```bash
-# Создать миграцию автоматически (Alembic сравнит модели с БД)
-alembic revision --autogenerate -m "добавил поле email в organizations"
-
-# Применить миграцию
-alembic upgrade head
-
-# Откатить последнюю миграцию
-alembic downgrade -1
 ```
 
 Каждая миграция — это файл в `alembic/versions/` с функциями `upgrade()` и `downgrade()`.
